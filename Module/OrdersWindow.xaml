@@ -30,6 +30,7 @@
           <TextBlock Margin="0,6,0,3" Text="{Binding OrderStatus.Name,StringFormat='Статус заказа: {0}'}"/>
           <TextBlock TextWrapping="Wrap" Text="{Binding PickupPoint.Address,StringFormat='Пункт выдачи: {0}'}"/>
           <TextBlock Margin="0,3,0,0" Text="{Binding DateLabel}"/>
+          <TextBlock Text="{Binding PurchaseLabel}" Margin="0,6,0,0" TextWrapping="Wrap" Foreground="#14533F" FontWeight="Bold"/>
          </StackPanel>
          <StackPanel Grid.Column="1" HorizontalAlignment="Center" Margin="0,16,0,0">
           <TextBlock HorizontalAlignment="Center" Text="Дата доставки"/>
@@ -46,3 +47,4 @@
   </ScrollViewer>
  </DockPanel>
 </Window>
+

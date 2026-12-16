@@ -11,7 +11,7 @@ namespace Module
         public static List<SalesOrder> Load()
         {
             if (!Core.CanViewOrders) throw new InvalidOperationException("Нет доступа к заказам.");
-            return Core.DB.SalesOrder.AsNoTracking().Include(o => o.OrderItem)
+            return Core.DB.SalesOrder.AsNoTracking().Include(o => o.OrderItem.Select(i => i.Product))
                 .Include(o => o.PickupPoint).Include(o => o.OrderStatus)
                 .OrderByDescending(o => o.SalesOrderID).ToList();
         }
@@ -92,3 +92,4 @@ namespace Module
         }
     }
 }
+

@@ -15,6 +15,28 @@ namespace Module
     {
         public string Heading => $"Заказ № {SalesOrderID}   •   " + string.Join(", ",
             OrderItem.OrderBy(i => i.Article).Select(i => $"{i.Article} × {i.Quantity}"));
+        public string PurchaseLabel
+        {
+            get
+            {
+                if (OrderItem.Count == 0) return "Закупка: нет позиций";
+                var calculator = new WSUniversalLib.Calculation();
+                var details = new System.Collections.Generic.List<string>();
+                long total = 0;
+                foreach (var line in OrderItem.OrderBy(i => i.Article))
+                {
+                    var p = line.Product;
+                    if (p == null) return "Не найден товар " + line.Article;
+                    int units = calculator.GetQuantityForOrder(p.CategoryID, p.SupplierID,
+                        line.Quantity, (float)p.Price, p.Discount);
+                    if (units < 0) return "Проверьте данные для закупки по артикулу " + line.Article;
+                    total += units;
+                    details.Add($"{line.Article} — {units}");
+                }
+                return $"Закупка: {total} усл. ед.   (" + string.Join(", ", details) + ")";
+            }
+        }
+
         public string DateLabel => "Дата заказа: " + (OrderDate?.ToString("dd.MM.yyyy") ?? "не указана");
         public Visibility EditVisibility => Core.IsAdmin ? Visibility.Visible : Visibility.Collapsed;
     }
@@ -72,3 +94,4 @@ namespace Module
         }
     }
 }
+

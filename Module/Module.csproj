@@ -35,6 +35,10 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="WSUniversalLib">
+      <HintPath>lib\WSUniversalLib.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
     <Reference Include="System.Runtime.Serialization" />
@@ -160,5 +164,6 @@
     <Compile Include="OrderStore.cs" />
   </ItemGroup>
 </Project>
+
 
 
