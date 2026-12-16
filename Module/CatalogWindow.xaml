@@ -1,0 +1,64 @@
+﻿<Window FontFamily="Times New Roman" FontSize="17" Language="ru-RU" x:Class="Module.CatalogWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="ООО «Обувь» — Каталог товаров" Width="1080" Height="737" MinWidth="930" MinHeight="460" WindowStartupLocation="CenterScreen">
+ <DockPanel Margin="22,12">
+  <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+   <Image Source="Images/Icon.png" Width="72" Height="66"/>
+   <Button Content="Выйти" DockPanel.Dock="Right" VerticalAlignment="Center" Click="Back_Click"/>
+   <Button Name="Orders" Content="Заказы" DockPanel.Dock="Right" VerticalAlignment="Center" Background="#00FA9A" Click="Orders_Click"/>
+   <StackPanel DockPanel.Dock="Right" Margin="12,0" VerticalAlignment="Center">
+    <TextBlock Name="FullName" FontWeight="Bold" HorizontalAlignment="Right"/>
+    <TextBlock Name="Role" HorizontalAlignment="Right"/>
+   </StackPanel>
+   <TextBlock Text="Каталог обуви" Margin="16,0" FontSize="28" FontWeight="Bold" VerticalAlignment="Center"/>
+  </DockPanel>
+  <DockPanel DockPanel.Dock="Top" Name="Filters" Margin="0,0,0,12">
+   <TextBlock VerticalAlignment="Center" Text="Поиск" Margin="0,0,8,0"/>
+   <Button DockPanel.Dock="Right" Name="Add" Background="#00FA9A" Content="Добавить товар" Click="Add_Click"/>
+   <ComboBox DockPanel.Dock="Right" Name="Sort" Width="220" Margin="6,4" SelectedIndex="0" SelectionChanged="FilterChanged">
+    <ComboBoxItem>Без сортировки</ComboBoxItem>
+    <ComboBoxItem>Остаток по возрастанию</ComboBoxItem>
+    <ComboBoxItem>Остаток по убыванию</ComboBoxItem>
+   </ComboBox>
+   <ComboBox DockPanel.Dock="Right" Name="Suppliers" Width="195" Margin="6,4" SelectionChanged="FilterChanged"/>
+   <TextBox Name="Search" Margin="0,4,6,4" TextChanged="FilterChanged" ToolTip="Введите одно или несколько слов"/>
+  </DockPanel>
+  <TextBlock Name="Count" DockPanel.Dock="Bottom" Margin="2,8,0,0"/>
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+   <ItemsControl Name="Cards">
+    <ItemsControl.ItemTemplate>
+     <DataTemplate>
+      <Border Background="{Binding RowColor}" BorderBrush="#9DACAA" BorderThickness="1" Margin="0,0,8,10" Padding="12">
+       <Grid>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="170"/><ColumnDefinition/><ColumnDefinition Width="130"/></Grid.ColumnDefinitions>
+        <Grid Background="Transparent" Grid.ColumnSpan="2" MouseLeftButtonUp="Edit_Click">
+         <Grid.Style><Style TargetType="Grid"><Style.Triggers>
+          <DataTrigger Binding="{Binding AdminButtons}" Value="Visible"><Setter Property="Cursor" Value="Hand"/><Setter Property="ToolTip" Value="Редактировать товар"/></DataTrigger>
+         </Style.Triggers></Style></Grid.Style>
+         <Grid.ColumnDefinitions><ColumnDefinition Width="170"/><ColumnDefinition/></Grid.ColumnDefinitions>
+         <Image Source="{Binding Picture}" Height="140" Margin="0,0,16,0"/>
+         <StackPanel Grid.Column="1" VerticalAlignment="Center">
+          <TextBlock FontWeight="Bold" FontSize="21"><Run Text="{Binding Category.Name}"/>  |  <Run Text="{Binding ProductType.Name}"/></TextBlock>
+          <TextBlock Text="{Binding Description}" TextWrapping="Wrap" Margin="0,5"/>
+          <TextBlock>Производитель: <Run Text="{Binding Manufacturer.Name}"/>     Поставщик: <Run Text="{Binding Supplier.Name}"/></TextBlock>
+          <TextBlock Margin="0,4">Артикул: <Run Text="{Binding Article}"/>     На складе: <Run Text="{Binding Total, Mode=OneWay}"/> <Run Text="{Binding Unit.Name}"/></TextBlock>
+          <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+           <TextBlock Foreground="Red" Background="White" TextDecorations="Strikethrough" Text="{Binding Price,StringFormat={}{0:N2} ₽}" Visibility="{Binding OldPrice}" Margin="0,0,12,0"/>
+           <TextBlock FontWeight="Bold" FontSize="20" Text="{Binding FinalPrice,StringFormat={}{0:N2} ₽}"/>
+          </StackPanel>
+         </StackPanel>
+        </Grid>
+        <StackPanel Grid.Column="2" VerticalAlignment="Center">
+         <TextBlock Text="Скидка" HorizontalAlignment="Center"/>
+         <TextBlock Text="{Binding Discount,StringFormat={}{0}%}" FontWeight="Bold" FontSize="26" HorizontalAlignment="Center"/>
+         <Button Visibility="{Binding AdminButtons}" Content="Удалить" Foreground="DarkRed" Background="White" Click="Delete_Click"/>
+        </StackPanel>
+       </Grid>
+      </Border>
+     </DataTemplate>
+    </ItemsControl.ItemTemplate>
+   </ItemsControl>
+  </ScrollViewer>
+ </DockPanel>
+</Window>
+
+

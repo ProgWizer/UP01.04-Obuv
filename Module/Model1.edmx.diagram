@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="c0974e0023d2404ba6de28b91c185e57" Name="Diagram1">
+        <EntityTypeShape EntityType="Obuv_M3Model.AppUser" Width="1.5" PointX="0.75" PointY="15.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="Obuv_M3Model.Category" Width="1.5" PointX="0.75" PointY="2.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Obuv_M3Model.Manufacturer" Width="1.5" PointX="0.75" PointY="5.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="Obuv_M3Model.OrderItem" Width="1.5" PointX="5.25" PointY="2.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Obuv_M3Model.OrderStatus" Width="1.5" PointX="0.75" PointY="18.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Obuv_M3Model.PickupPoint" Width="1.5" PointX="0.75" PointY="25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Obuv_M3Model.Product" Width="1.5" PointX="3" PointY="1.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="Obuv_M3Model.ProductType" Width="1.5" PointX="0.75" PointY="8.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Obuv_M3Model.SalesOrder" Width="1.5" PointX="3" PointY="17.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Obuv_M3Model.Stock" Width="1.5" PointX="5.25" PointY="5.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Obuv_M3Model.Supplier" Width="1.5" PointX="0.75" PointY="10.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Obuv_M3Model.Unit" Width="1.5" PointX="0.75" PointY="12.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="Obuv_M3Model.UserRole" Width="1.5" PointX="1.5" PointY="22" IsExpanded="true" />
+        <AssociationConnector Association="Obuv_M3Model.FK__AppUser__UserRol__3B75D760" ManuallyRouted="false" />
+        <AssociationConnector Association="Obuv_M3Model.FK__SalesOrde__AppUs__5EBF139D" ManuallyRouted="false" />
+        <AssociationConnector Association="Obuv_M3Model.FK__Product__Categor__5070F446" ManuallyRouted="false" />
+        <AssociationConnector Association="Obuv_M3Model.FK__Product__Manufac__4F7CD00D" ManuallyRouted="false" />
+        <AssociationConnector Association="Obuv_M3Model.FK__OrderItem__Artic__656C112C" ManuallyRouted="false" />
+        <AssociationConnector Association="Obuv_M3Model.FK__OrderItem__Sales__6477ECF3" ManuallyRouted="false" />
+        <AssociationConnector Association="Obuv_M3Model.FK__SalesOrde__Order__60A75C0F" ManuallyRouted="false" />
+        <AssociationConnector Association="Obuv_M3Model.FK__SalesOrde__Picku__5FB337D6" ManuallyRouted="false" />
+        <AssociationConnector Association="Obuv_M3Model.FK__Product__Product__4CA06362" ManuallyRouted="false" />
+        <AssociationConnector Association="Obuv_M3Model.FK__Product__Supplie__4E88ABD4" ManuallyRouted="false" />
+        <AssociationConnector Association="Obuv_M3Model.FK__Product__UnitID__4D94879B" ManuallyRouted="false" />
+        <AssociationConnector Association="Obuv_M3Model.FK__Stock__Article__5629CD9C" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

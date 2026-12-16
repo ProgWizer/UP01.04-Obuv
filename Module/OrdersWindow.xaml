@@ -1,0 +1,48 @@
+﻿<Window x:Class="Module.OrdersWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="ООО «Обувь» — Заказы" FontFamily="Times New Roman" FontSize="17" Language="ru-RU"
+ Width="1000" Height="705" MinWidth="810" MinHeight="410" WindowStartupLocation="CenterOwner">
+ <DockPanel Margin="22,14">
+  <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+   <Image Source="Images/Icon.png" Width="64" Height="62"/>
+   <Button Content="Назад" DockPanel.Dock="Right" VerticalAlignment="Center" IsCancel="True"/>
+   <TextBlock Name="UserName" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="10,0"/>
+   <TextBlock Text="Заказы" FontWeight="Bold" FontSize="28" VerticalAlignment="Center" Margin="16,0"/>
+  </DockPanel>
+  <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+   <Button Name="AddOrder" Background="#00FA9A" Content="Добавить заказ" DockPanel.Dock="Right" Click="Add_Click"/>
+   <TextBlock Name="Summary" VerticalAlignment="Center"/>
+  </DockPanel>
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+   <ItemsControl Name="Cards">
+    <ItemsControl.ItemTemplate>
+     <DataTemplate>
+      <Border BorderThickness="1" BorderBrush="#9DACAA" Margin="0,0,8,12">
+       <Grid>
+        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="190"/></Grid.ColumnDefinitions>
+        <Border Grid.Column="1" Background="#F0F6F2" BorderBrush="#9DACAA" BorderThickness="1,0,0,0"/>
+        <Grid Grid.ColumnSpan="2" Background="Transparent" MouseLeftButtonUp="Edit_Click">
+         <Grid.Style><Style TargetType="Grid"><Style.Triggers>
+          <DataTrigger Binding="{Binding EditVisibility}" Value="Visible"><Setter Property="Cursor" Value="Hand"/><Setter Property="ToolTip" Value="Редактировать заказ"/></DataTrigger>
+         </Style.Triggers></Style></Grid.Style>
+         <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="190"/></Grid.ColumnDefinitions>
+         <StackPanel Margin="18,12">
+          <TextBlock FontWeight="Bold" FontSize="21" TextWrapping="Wrap" Text="{Binding Heading}"/>
+          <TextBlock Margin="0,6,0,3" Text="{Binding OrderStatus.Name,StringFormat='Статус заказа: {0}'}"/>
+          <TextBlock TextWrapping="Wrap" Text="{Binding PickupPoint.Address,StringFormat='Пункт выдачи: {0}'}"/>
+          <TextBlock Margin="0,3,0,0" Text="{Binding DateLabel}"/>
+         </StackPanel>
+         <StackPanel Grid.Column="1" HorizontalAlignment="Center" Margin="0,16,0,0">
+          <TextBlock HorizontalAlignment="Center" Text="Дата доставки"/>
+          <TextBlock FontSize="21" FontWeight="Bold" Margin="0,4" Text="{Binding DeliveryDate,StringFormat=dd.MM.yyyy}"/>
+         </StackPanel>
+        </Grid>
+        <Button Grid.Column="1" Visibility="{Binding EditVisibility}" HorizontalAlignment="Center" VerticalAlignment="Bottom"
+          Content="Удалить" Foreground="DarkRed" Background="White" Margin="0,0,0,8" Click="Delete_Click"/>
+       </Grid>
+      </Border>
+     </DataTemplate>
+    </ItemsControl.ItemTemplate>
+   </ItemsControl>
+  </ScrollViewer>
+ </DockPanel>
+</Window>
